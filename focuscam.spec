@@ -26,7 +26,8 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports + ["app", "engine"],
-    excludes=["tkinter", "matplotlib", "pytest", "IPython"],
+    # NOTE: do not exclude matplotlib; mediapipe imports it at load time.
+    excludes=["tkinter", "pytest", "IPython"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)

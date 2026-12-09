@@ -66,8 +66,10 @@ class Worker(QThread):
             self.info.emit("Loading face model…")
             tracker = FaceTracker()          # downloads the model on first run
         except Exception as exc:
-            self.failed.emit(f"Could not load the face-landmark model.\n\n{exc}\n\n"
-                             "Check your internet connection (first launch only).")
+            self.failed.emit(f"Could not start face tracking.\n\n{type(exc).__name__}: {exc}\n\n"
+                             "If the error mentions a download or network, check your internet "
+                             "connection (first launch only). Otherwise a required library may be "
+                             "missing or blocked by Windows.")
             return
         self.proc = FocusCamProcessor(s, tracker)
 
