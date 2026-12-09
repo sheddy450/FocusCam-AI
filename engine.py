@@ -100,7 +100,14 @@ NOSE_TIP, CHEEK_L, CHEEK_R = 1, 234, 454
 
 
 def ensure_model() -> Path:
-    """Download the MediaPipe face-landmarker model once (about 4 MB)."""
+    """Return the face-landmarker model path. Prefers a copy shipped with the app
+    (models/ next to the code, or inside a PyInstaller bundle); otherwise downloads
+    it once (about 4 MB) into ~/.focuscam."""
+    import sys
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    bundled = base / "models" / "face_landmarker.task"
+    if bundled.exists() and bundled.stat().st_size > 1_000_000:
+        return bundled
     if MODEL_PATH.exists() and MODEL_PATH.stat().st_size > 1_000_000:
         return MODEL_PATH
     APP_DIR.mkdir(parents=True, exist_ok=True)
