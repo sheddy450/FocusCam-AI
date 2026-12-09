@@ -61,6 +61,16 @@ head is turned more than `max_yaw` (it would look fake), and the shift is capped
 3. System-tray mode, hotkey toggle, auto-start with meetings
 4. Packaged installers (PyInstaller)
 
+## Packaging for Windows (.exe and installer)
+1. Run the app once so `~/.focuscam/face_landmarker.task` exists (build.bat bundles it into the app).
+2. In this folder run `build.bat`. Output: `dist\FocusCamAI\FocusCamAI.exe` (one-folder build, ~500 MB).
+3. Test it: double-click the exe, Start camera, check the virtual camera in a meeting.
+4. Optional installer: open `installer.iss` in [Inno Setup](https://jrsoftware.org/isinfo.php) and Compile.
+   Result: `installer_output\FocusCamAI-Setup.exe`.
+5. **Sign it before sharing.** Unsigned programs are what Smart App Control and company policies block.
+   A code-signing certificate (then `signtool`, or the `SignTool` line in `installer.iss`) is what lets other
+   people's Windows machines trust it. If the exe misbehaves, set `console=True` in `focuscam.spec` to see errors.
+
 ## Files
-`main.py` entry point, `app.py` UI, `engine.py` tracking + correction + virtual camera,
+`main.py` entry point, `focuscam.spec` / `build.bat` / `installer.iss` packaging, `app.py` UI, `engine.py` tracking + correction + virtual camera,
 `tests.py` synthetic tests (`python tests.py`).
