@@ -26,7 +26,7 @@ if errorlevel 1 (
     echo ERROR: Install 64-bit Python 3.11 or 3.12 and add it to PATH.
     goto :fail
 )
-for /f "tokens=2" %%V in ('python -c "import sys; print(str(sys.version_info.major)+'.'+str(sys.version_info.minor))"') do set "PYVER=%%V"
+for /f "tokens=1" %%V in ('python -c "import sys; print(str(sys.version_info.major)+'.'+str(sys.version_info.minor))"') do set "PYVER=%%V"
 if not "%PYVER%"=="3.11" if not "%PYVER%"=="3.12" (
     echo ERROR: Python %PYVER% detected. Use 64-bit Python 3.11 or 3.12 for MediaPipe compatibility.
     goto :fail
