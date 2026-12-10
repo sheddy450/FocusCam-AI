@@ -62,14 +62,12 @@ head is turned more than `max_yaw` (it would look fake), and the shift is capped
 4. Packaged installers (PyInstaller)
 
 ## Packaging for Windows (.exe and installer)
-1. Run the app once so `~/.focuscam/face_landmarker.task` exists (build.bat bundles it into the app).
-2. In this folder run `build.bat`. Output: `dist\FocusCamAI\FocusCamAI.exe` (one-folder build, ~500 MB).
-3. Test it: double-click the exe, Start camera, check the virtual camera in a meeting.
-4. Optional installer: open `installer.iss` in [Inno Setup](https://jrsoftware.org/isinfo.php) and Compile.
-   Result: `installer_output\FocusCamAI-Setup.exe`.
-5. **Sign it before sharing.** Unsigned programs are what Smart App Control and company policies block.
-   A code-signing certificate (then `signtool`, or the `SignTool` line in `installer.iss`) is what lets other
-   people's Windows machines trust it. If the exe misbehaves, set `console=True` in `focuscam.spec` to see errors.
+1. Install 64-bit Python 3.11 or 3.12 and [Inno Setup 6](https://jrsoftware.org/isinfo.php) (for the installer).
+2. Run `build.bat` from this folder. It creates an isolated `.venv-build`, installs runtime/build dependencies, downloads and validates the face-landmark model, checks runtime imports, and builds the one-folder app. Internet is required during the first build if the model is not already present.
+3. Output: `dist\FocusCamAI\FocusCamAI.exe`. Test the complete `dist\FocusCamAI` folder on a clean Windows x64 machine before distribution.
+4. Optional installer: open `installer.iss` in Inno Setup 6 and Compile. Result: `installer_output\FocusCamAI-Setup-1.0.1-x64.exe`.
+5. The installer includes the complete PyInstaller folder, including Qt plugins, native libraries, and the face model. Users do not need Python installed. Virtual-camera output still requires a compatible virtual-camera driver such as OBS Virtual Camera.
+6. **Sign it before sharing.** Code signing improves publisher trust and reduces Smart App Control warnings. If the executable fails during diagnosis, temporarily set `console=True` in `focuscam.spec`.
 
 ## Files
 `main.py` entry point, `focuscam.spec` / `build.bat` / `installer.iss` packaging, `app.py` UI, `engine.py` tracking + correction + virtual camera,
